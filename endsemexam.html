@@ -1,0 +1,35 @@
+import { useState } from "react";
+
+export default function Feedback() {
+  const [msg, setMsg] = useState("");
+
+  const submit = (e) => {
+    e.preventDefault();
+    const name = e.target.name.value;
+    const rating = e.target.rating.value;
+    const comments = e.target.comments.value;
+    const file = e.target.file.files[0];
+
+    if (!name || !rating || !comments || !file) {
+      setMsg("Please fill all fields!");
+      return;
+    }
+
+    console.log({ name, rating, comments, file });
+    setMsg("Feedback submitted successfully!");
+  };
+
+  return (
+    <div style={{ width: 300, margin: "20px auto" }}>
+      <form onSubmit={submit}>
+        <input name="name" placeholder="Name" style={{ width: "100%", marginBottom: 8 }} />
+        <input name="rating" placeholder="Rating (1–5)" style={{ width: "100%", marginBottom: 8 }} />
+        <textarea name="comments" placeholder="Comments" style={{ width: "100%", marginBottom: 8 }} />
+        <input type="file" name="file" style={{ marginBottom: 10 }} />
+        <button type="submit">Submit</button>
+      </form>
+
+      <p>{msg}</p>
+    </div>
+  );
+}
